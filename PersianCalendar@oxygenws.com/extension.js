@@ -377,6 +377,13 @@ const PersianCalendar = GObject.registerClass(
 
             this.converterDay.clutter_text.connectObject('text-changed', this._onModifyConverter.bind(this), this);
 
+            const converterTextDirection = this._locale.isCalendarRtl()
+                ? Clutter.TextDirection.RTL
+                : Clutter.TextDirection.LTR;
+            this.converterYear.set_text_direction(converterTextDirection);
+            this.converterMonth.set_text_direction(converterTextDirection);
+            this.converterDay.set_text_direction(converterTextDirection);
+
             this.converterVbox.add_child(converterHbox);
 
             this.convertedDatesVbox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL });
